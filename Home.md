@@ -6,7 +6,7 @@
     <p>This document outlines the strategic objectives, requirements, and use‐case models of the Volunteer Management System for Neveh Horim, a retirement home in Jerusalem. Developed with a focus on scalability, efficiency, and user experience, the system aims to accelerate volunteer onboarding, streamline appointment scheduling, enable AI‐driven skill matching, and produce data‐driven reports to inform managerial decisions. Its goal is to create a seamless framework that benefits both administrators by reducing paperwork and offering clear oversight, as well as volunteers by providing easy scheduling and a supportive environment.</p>
     <hr>
     <h2>Use Case UML</h2>
-    <a href="https://ibb.co/0x9PdQD"><img src="https://i.ibb.co/VsCXP3j/Use-Case-Diagram.jpg" alt="Use-Case-Diagram" border="0"></a>
+    <img src="https://github.com/user-attachments/assets/c57838c3-a8a3-49ca-8bd8-ae5015a2c193" alt="Use Case Diagram" border="0">
     <ol>
       <li><strong>Authenticate User</strong></li>
       <li><strong>Manage Volunteers</strong>
@@ -15,7 +15,7 @@
       </li>
       <li><strong>Manage Calendar</strong></li>
       <li><strong>Manage Residents</strong></li>
-      <li><strong>Matching Management</strong></li>
+      <li><strong>Manage Matching Rules</strong></li>
       <li><strong>Generate Reports</strong></li>
       <li><strong>Manage Appointments</strong>
         <br><em>&lt;&lt;include&gt;&gt;</em> → <strong>AI Skill Matching</strong>
@@ -29,7 +29,7 @@
       <li>Securely log in with valid credentials.</li>
       <li>Access a calendar to view and choose available slots.</li>
       <li>Schedule and manage their own appointments.</li>
-      <li>Are automatically assigned to the most suitable volunteer tasks based on their skills.</li>
+      <li>Automatically assigned to the most suitable volunteer tasks based on their skills.</li>
       <li>Confirm attendance on the day of service.</li>
       <li>Review assigned sessions to stay informed and prepared.</li>
     </ul>
@@ -70,13 +70,13 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Invalid Credentials:</strong> The system displays an error message and prompts the user to retry.</li>
+          <li>If using code-based login, the system sends a one-time code via the selected channel. The user enters the code to authenticate and access their dashboard.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
+          <li><strong>Invalid Credentials:</strong> The system displays an error message and prompts the user to retry.</li>
           <li><strong>Multiple Failed Attempts:</strong> The system may temporarily lock the account to prevent unauthorized access.</li>
-          <li><strong>Network or Server Outage:</strong> Users cannot log in until the system is restored.</li>
         </ul>
       </li>
     </ul>
@@ -88,7 +88,7 @@
       <li><strong>Actors:</strong> Manager, System</li>
       <li><strong>Preconditions:</strong>
         <ol>
-          <li>The manager is authenticated with the correct privileges.</li>
+          <li>The manager is authenticated.</li>
           <li>An existing database of volunteers is available.</li>
         </ol>
       </li>
@@ -107,13 +107,14 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Volunteer Tied to Active Sessions:</strong> If the volunteer is associated with upcoming appointments, the manager is prompted to reassign or cancel those sessions before removal.</li>
+		  <li>The manager performs a bulk update to edit details for multiple volunteers at once.</li>
+          <li>The manager filters the volunteer list by role, availability, or status to quickly locate specific profiles.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>Database Connection Failure:</strong> The manager cannot proceed with updates until the issue is resolved.</li>
-          <li><strong>Data Validation Errors:</strong> The system rejects incomplete or inconsistent volunteer data.</li>
+          <li><strong>Database Connection Failure:</strong> If the system cannot connect to the database, the manager is blocked from making any updates until the issue is resolved.</li>
+		  <li><strong>Volunteer Linked to Upcoming Appointments:</strong> If the volunteer is associated with upcoming appointments, the system prevents removal and prompts the manager to reassign or cancel those sessions first.</li>
         </ul>
       </li>
     </ul>
@@ -125,7 +126,7 @@
       <li><strong>Actors:</strong> Manager, System</li>
       <li><strong>Preconditions:</strong>
         <ol>
-          <li>The manager is authenticated and has access to the volunteer management interface.</li>
+          <li>The manager is authenticated.</li>
         </ol>
       </li>
       <li><strong>Postconditions:</strong>
@@ -143,12 +144,14 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Duplicate Volunteer:</strong> If the system detects matching data for an existing volunteer, it alerts the manager to avoid duplicates.</li>
+          <li>The manager uses a "quick add" mode to enter only essential information, allowing the profile to be completed later.</li>
+		  <li>The manager pre-fills volunteer details by importing data from a trusted source (e.g., an external form or CSV upload).</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>Validation Failure:</strong> If key details are missing (e.g., mandatory fields), the manager is prompted to fix the data.</li>
+		  <li><strong>Database Error:</strong> If the system fails to save the new record, an error message is shown and the action is aborted.</li>
+          <li><strong>Validation Failure:</strong> If required fields are incomplete or contain invalid input, the system highlights the errors and prompts for correction.</li>
         </ul>
       </li>
     </ul>
@@ -179,14 +182,13 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Filter By Volunteer or Date:</strong> The manager refines the search to view only a subset of attendance entries.</li>
-          <li><strong>Bulk Action:</strong> If multiple entries need correcting, the manager can apply changes in batches.</li>
+          <li>The manager refines the search to view only a subset of attendance entries.</li>
+          <li>The manager adds notes or reasons (e.g., "excused absence", "approved late arrival") when editing specific records for future reference.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>Server Delay:</strong> Attendance data might take longer to load if the system is under heavy load.</li>
-          <li><strong>Incorrect Manager Input:</strong> If invalid or conflicting statuses are entered, the system prompts for confirmation.</li>
+          <li><strong>Incorrect Input:</strong> If the manager enters an invalid or conflicting status, the system highlights the issue and prompts for correction.</li>
         </ul>
       </li>
     </ul>
@@ -217,13 +219,12 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Conflict Detection:</strong> If the proposed time conflicts with another event or resource, the system notifies the manager to reschedule or override the conflict.</li>
+          <li>The manager duplicates an existing event to quickly create a similar one with slight modifications.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>Database Error:</strong> If the calendar database is offline, changes are prevented until restored.</li>
-          <li><strong>Unauthorized Changes:</strong> If the manager attempts to alter events they do not have rights to edit, the system denies the request.</li>
+          <li><strong>Database Error:</strong> If the calendar database is offline or unresponsive, the system blocks updates and displays an error message.</li>
         </ul>
       </li>
     </ul>
@@ -235,7 +236,7 @@
       <li><strong>Actors:</strong> Manager, System</li>
       <li><strong>Preconditions:</strong>
         <ol>
-          <li>The manager is authenticated with privileges to handle resident information.</li>
+          <li>The manager is authenticated.</li>
         </ol>
       </li>
       <li><strong>Postconditions:</strong>
@@ -253,20 +254,21 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Resident Tied to a Scheduled Session:</strong> Removal is restricted if the resident is currently assigned volunteers. Reassignment or completion of sessions is required.</li>
+          <li>The manager applies filters to narrow down the list and simplify record management.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>System Crash:</strong> Any changes in progress are not saved, requiring re-entry after recovery.</li>
+		  <li><strong>Database Error:</strong> If resident data cannot be retrieved or updated, the system alerts the manager and halts the operation.</li>
+          <li><strong>System Crash:</strong> If the system fails during editing or saving, unsaved changes are lost and must be re-entered after recovery.</li>
         </ul>
       </li>
     </ul>
     <hr>
-    <h3>Use Case 7: Matching Management</h3>
+    <h3>Use Case 7: Manage Matching Rules</h3>
     <ul>
       <li><strong>Use Case ID:</strong> UC-07</li>
-      <li><strong>Description:</strong> Allows managers to configure or adjust AI parameters for volunteer–resident matching.</li>
+      <li><strong>Description:</strong> Allows managers to configure or adjust AI parameters for volunteer-resident matching.</li>
       <li><strong>Actors:</strong> Manager, System</li>
       <li><strong>Preconditions:</strong>
         <ol>
@@ -276,25 +278,26 @@
       </li>
       <li><strong>Postconditions:</strong>
         <ol>
-          <li>Updated matching settings take effect for subsequent volunteer–resident pairings.</li>
+          <li>Updated matching settings take effect for subsequent volunteer-resident pairings.</li>
         </ol>
       </li>
       <li><strong>Main Flow:</strong>
         <ol>
-          <li>The manager opens the matching management interface.</li>
+          <li>The manager opens the manage matching rules interface.</li>
           <li>The system displays current matching rules (e.g., skill priorities, resident preferences).</li>
           <li>The manager adjusts weights or toggles matching filters.</li>
-          <li>The system saves these changes for future matching operations.</li>
+          <li>The system validates and saves these changes for future matching operations.</li>
         </ol>
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Revert to Default:</strong> The manager can restore original settings if new parameters yield undesirable results.</li>
+          <li> The manager restores default matching parameters using the "Revert to Default" option.</li>		  
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>Configuration Error:</strong> If the new settings contain invalid data (e.g., negative weight factors), the system rejects them and displays an error.</li>
+		  <li><strong>AI Engine Failure:</strong> If the AI engine is temporarily unavailable, the system disables changes and prompts the manager to try again later.</li>
+          <li><strong>Configuration Error:</strong> If the new settings contain invalid data (e.g., negative weight factors or incompatible filters), the system rejects them and displays an error message.</li>
         </ul>
       </li>
     </ul>
@@ -324,13 +327,14 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li>The manager may refine filters to customize the results.</li>
+          <li>The manager adjusts or refines the selected filters after previewing initial results to better focus the report.</li>
+		  <li>The manager chooses to generate multiple reports in sequence using different criteria without leaving the report module.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>Insufficient Data:</strong> If no records match the selected criteria, the system informs the manager.</li>
-          <li><strong>Export Failure:</strong> If report export fails (e.g., PDF generation), the system provides an error message and fallback options.</li>
+          <li><strong>Insufficient Data:</strong> If no records match the selected criteria, the system informs the manager that no results are available.</li>
+          <li><strong>Export Failure:</strong> If report export fails (e.g., PDF or Excel generation), the system provides an error message and offers retry.</li>
         </ul>
       </li>
     </ul>
@@ -338,37 +342,37 @@
     <h3>Use Case 9: Manage Appointments</h3>
     <ul>
       <li><strong>Use Case ID:</strong> UC-09</li>
-      <li><strong>Description:</strong> Allows volunteers to schedule, review, and modify sessions, ensuring that assignments and times align with resident needs and volunteer availability.</li>
+      <li><strong>Description:</strong> Enables volunteers to schedule, review, and modify sessions, ensuring that appointments align with resident needs and volunteer availability.</li>
       <li><strong>Actors:</strong> Volunteer, System</li>
       <li><strong>Preconditions:</strong>
         <ol>
           <li>The volunteer is authenticated.</li>
-          <li>Calendar data are accessible.</li>
+          <li>Calendar data is accessible.</li>
         </ol>
       </li>
       <li><strong>Postconditions:</strong>
         <ol>
-          <li>The appointment schedule accurately reflects the new or updated sessions.</li>
+          <li>The appointment schedule accurately reflects newly created or modified sessions.</li>
         </ol>
       </li>
       <li><strong>Main Flow:</strong>
         <ol>
-          <li>The user accesses the appointments management interface to view available time slots.</li>
-          <li>The user selects a slot and submits a booking request.</li>
-          <li>The system checks scheduling constraints and confirms the appointment.</li>
-          <li>The user can view the newly scheduled session in their calendar.</li>
+          <li>The volunteer accesses the appointment management interface to view available time slots.</li>
+          <li>The volunteer selects a desired slot and submits a booking request.</li>
+          <li>The system validates scheduling constraints and confirms the appointment.</li>
+          <li>The confirmed session appears in the volunteer's calendar.</li>
         </ol>
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Conflict with Existing Appointment:</strong> If the selected slot is already taken or overlaps with another session, the system notifies the user and suggests alternatives.</li>
-          <li><strong>Manager Scheduling on Behalf of Volunteer:</strong> The manager can assign sessions directly to volunteers, who will be notified accordingly.</li>
+          <li>The volunteer books multiple sessions at once by selecting several time slots before submitting the request. The system confirms all valid sessions and adds them to the calendar.</li>
+		  <li>The volunteer chooses to modify an existing appointment instead of creating a new one. The system displays the current session, and after the user makes changes, it updates the appointment accordingly.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>System Timeouts:</strong> If the operation times out, the user must retry booking.</li>
-          <li><strong>Incomplete Volunteer Profile:</strong> If essential details are missing, the system alerts the user to update their profile.</li>
+          <li><strong>System Timeout:</strong> If the system times out during the booking process, the volunteer is prompted to retry the operation.</li>
+          <li><strong>Incomplete Volunteer Profile:</strong> If the volunteer's profile lacks required information (e.g., availability), the system prompts the volunteer to update their profile before proceeding with the booking.</li>
         </ul>
       </li>
     </ul>
@@ -386,7 +390,7 @@
       </li>
       <li><strong>Postconditions:</strong>
         <ol>
-          <li>The system enforces an optimal volunteer–resident pairing if sufficient data is provided.</li>
+          <li>The system enforces an optimal volunteer-resident pairing if sufficient data is provided.</li>
         </ol>
       </li>
       <li><strong>Main Flow:</strong>
@@ -398,13 +402,15 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Partial Data:</strong> If data is incomplete, a best‐effort match is attempted.</li>
-          <li><strong>Manual Override:</strong> A manager can override the AI's suggestion if needed.</li>
+          <li>The system selects volunteers based on secondary factors such as recent activity or workload balance.</li>
+          <li>The system relaxes non-essential constraints (e.g., less critical skills) to identify the best available match and maintain coverage.</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
-          <li><strong>AI Engine Error:</strong> If the AI module fails, the system logs an error and may require manual assignment.</li>
+          <li><strong>Partial or Incomplete Data:</strong> If either the volunteer or resident profile data is incomplete, the AI engine performs a best-effort match using the available information.</li>
+		  <li><strong>Manual Override by Manager:</strong> If the AI-generated suggestion is deemed unsuitable, a manager may override the recommendation and assign a volunteer manually.</li>
+		  <li><strong>AI Engine Failure:</strong> If the AI module encounters an error or becomes unresponsive, the system logs the failure and reverts to manual assignment.</li>		  
         </ul>
       </li>
     </ul>
@@ -435,40 +441,42 @@
       </li>
       <li><strong>Alternative Flows:</strong>
         <ul>
-          <li><strong>Late Confirmation:</strong> If the volunteer checks in after the scheduled start, the system may record them as "late".</li>
-          <li><strong>Early Confirmation:</strong> If the volunteer arrives ahead of schedule, the system records an "on‐time" presence.</li>
+          <li>If the volunteer confirms attendance after the scheduled start time, the system records their status as "late".</li>
         </ul>
       </li>
       <li><strong>Exceptions:</strong>
         <ul>
           <li><strong>Network Outage:</strong> The volunteer cannot confirm attendance until connectivity is restored.</li>
-          <li><strong>Incorrect Appointment Data:</strong> If expected session data is missing, the volunteer is advised to contact the manager for resolution.</li>
+          <li><strong>Missing Appointment Data:</strong> If the scheduled session is not found, the system notifies the volunteer and prompts them to contact the manager.</li>
         </ul>
       </li>
     </ul>
     <hr>
     <h2>Functional Requirements</h2>
     <ol>
-      <li>The system shall provide secure login for volunteers and managers.</li>
+      <li>The system shall allow volunteers and managers to sign in with distinct roles.</li>
+      <li>The system shall provide optimized volunteer-resident pairing based on configured rules.</li>
       <li>Volunteers shall be able to view and schedule volunteer sessions via an interactive calendar.</li>
-      <li>AI‐driven skill‐based matching shall offer optimized resident–volunteer pairing.</li>
       <li>Managers shall generate detailed reports covering attendance, scheduling, and volunteer activity.</li>
       <li>Attendance tracking shall be supported automatically (through volunteer confirmation) and manually (by managers).</li>
-      <li>The user interface shall be intuitive, facilitating efficient navigation for both volunteers and managers.</li>
     </ol>
     <hr>
     <h2>Non‐Functional Requirements</h2>
     <ol>
-      <li><strong>Performance:</strong> Common actions (login, scheduling, report generation) must complete within 2 seconds for at least 90% of user requests.</li>
-      <li><strong>Security:</strong> Sensitive data (e.g., passwords, personal details) must be encrypted in transit using TLS 1.2 (or higher).</li>
-      <li><strong>Availability:</strong> The system must maintain at least 99% uptime over any given month, with regular data backups verified weekly.</li>
+      <li><strong>Performance:</strong> Common actions (login, scheduling, report generation) must complete within 2 seconds for at least 95% of user requests.</li>
+      <li><strong>Security:</strong>
+		<ul>
+          <li>The system shall lock the user's account after 10 consecutive failed login attempts.</li>
+		  <li>Passwords must meet a minimum complexity (e.g., 12 characters, at least 1 uppercase, 1 digit).</li>
+        </ul>
+	  </li>
+      <li><strong>Availability:</strong> The system must maintain at least 99% uptime each month, with weekly verified data backups.</li>
       <li><strong>Usability:</strong>
         <ul>
-          <li>Volunteer interfaces shall be mobile‐friendly for basic scheduling and attendance confirmation.</li>
-          <li>Manager dashboards shall be optimized for desktop environments.</li>
+          <li><strong>Volunteer Scheduling Flow:</strong> Must require no more than 3 clicks from the volunteer's dashboard to schedule a session.</li>
         </ul>
       </li>
-      <li><strong>Scalability:</strong> The architecture must accommodate growth in volunteers, residents, and appointments without major redesigns.</li>
+      <li><strong>Scalability:</strong> The system shall support up to 2,000 active volunteers and 500 concurrent sessions with no significant drop in performance (under 2‐second response time).</li>
     </ol>
     <hr>
     <h2>Risk Assessment</h2>
@@ -488,43 +496,43 @@
 	  <tbody>
 		<tr style="background-color: #fff;">
 		  <td style="border: 1px solid #ddd; padding: 10px;">1</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Unauthorized access due to weak credentials</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">IT Security Team</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Exposure of resident details and volunteer data, causing reputational damage and privacy issues</td>
-		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">60%</td>
-		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">High</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Incomplete or unclear requirements from stakeholders</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Project Manager</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">We might build the wrong features or miss important ones</td>
+		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">70%</td>
+		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Very High</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Red</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Enforce strong password policies, activate multi-factor authentication for manager accounts, and monitor attempted logins for anomalous activity</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Talk to the stakeholders early and often, write down their needs clearly, and review them as a team</td>
 		</tr>
 		<tr style="background-color: #f9f9f9;">
 		  <td style="border: 1px solid #ddd; padding: 10px;">2</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Inaccurate or corrupted database entries (data integrity loss)</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Infrastructure Engineer</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Loss of volunteer profiles, resident info, or attendance logs, leading to scheduling disruptions</td>
-		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">40%</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Team lacks experience with React and Firebase</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Entire Team</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">It could take longer to build things or we might get stuck</td>
+		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">50%</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">High</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Red</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Regularly validate data integrity, implement transaction logs, schedule automated consistency checks; maintain versioned backups for easy rollback</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Spend time early learning the basics, share tutorials, and work together on small practice tasks</td>
 		</tr>
 		<tr style="background-color: #f9f9f9;">
 		  <td style="border: 1px solid #ddd; padding: 10px;">3</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Extended system downtime (e.g., server outages or crashes)</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">DevOps Team</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Missed appointments, inability to confirm attendance, and diminished confidence in the platform</td>
-		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">35%</td>
-		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">High</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Conflict or confusion over team roles	</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Entire Team</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Tasks may be missed, or people may do the same work twice</td>
+		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">40%</td>
+		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Medium</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Orange</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Implement load balancing, maintain failover servers, and schedule maintenance during off-peak hours with clear notifications to managers and volunteers</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Define clear roles early, agree on responsibilities in kickoff meeting, use a shared task board</td>
 		</tr>
 		<tr style="background-color: #fff;">
 		  <td style="border: 1px solid #ddd; padding: 10px;">4</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">AI matching inaccuracy</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">AI Specialist</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Incorrect volunteer–resident assignments cause dissatisfaction, reduced engagement, and wasted effort</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Low team engagement or unequal workload	</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Project Manager</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Some people might do most of the work, which isn’t fair or efficient</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">30%</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Medium</td>
 		  <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">Yellow</td>
-		  <td style="border: 1px solid #ddd; padding: 10px;">Continuously refine matching algorithms with real usage data, gather feedback from managers, and provide an override mechanism for manual reassignments</td>
+		  <td style="border: 1px solid #ddd; padding: 10px;">Check in regularly, divide work together during meetings, and help teammates who are falling behind</td>
 		</tr>
 	  </tbody>
 	</table>
