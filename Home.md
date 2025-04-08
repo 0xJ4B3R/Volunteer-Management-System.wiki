@@ -6,7 +6,7 @@
     <p>This document outlines the strategic objectives, requirements, and use‐case models of the Volunteer Management System for Neveh Horim, a retirement home in Jerusalem. Developed with a focus on scalability, efficiency, and user experience, the system aims to accelerate volunteer onboarding, streamline appointment scheduling, enable AI‐driven skill matching, and produce data‐driven reports to inform managerial decisions. Its goal is to create a seamless framework that benefits both administrators by reducing paperwork and offering clear oversight, as well as volunteers by providing easy scheduling and a supportive environment.</p>
     <hr>
     <h2>Use Case UML</h2>
-    <img src="https://github.com/user-attachments/assets/c57838c3-a8a3-49ca-8bd8-ae5015a2c193" alt="Use Case Diagram" border="0">
+    <img src="https://github.com/user-attachments/assets/91b71566-ca77-4f25-85ab-eb91c1434444" alt="Use Case Diagram" border="0">
     <ol>
       <li><strong>Authenticate User</strong></li>
       <li><strong>Manage Volunteers</strong>
