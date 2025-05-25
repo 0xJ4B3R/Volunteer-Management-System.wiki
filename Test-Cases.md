@@ -1,6 +1,6 @@
 <html>
    <body>
-      <h2>Swipe to view the full table 👇</h2>
+      <h2>Swipe left to see the full table 👇</h2>
       <hr>
       <table style="border-collapse: collapse; width: 200%; font-family: Arial, sans-serif; margin: 20px 0;">
          <thead style="background-color: #f4f4f4;">
