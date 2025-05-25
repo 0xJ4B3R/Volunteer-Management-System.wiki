@@ -123,7 +123,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;08</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;07</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system correctly updates an existing volunteer's profile when a manager modifies volunteer information through the Volunteer Management interface</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Manager is logged in and the volunteer exists in the volunteers collection</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Volunteer Management interface<br><br>2. Locate and select an existing volunteer<br><br>3. Click the "Edit" button<br><br>4. Modify one or more fields (e.g., phone number, skills)<br><br>5. Submit the form</td>
@@ -141,7 +141,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;09</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;08</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system prevents a manager from deleting a volunteer if their ID appears in the volunteerIds array of any appointment, regardless of date</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Manager is logged in and the volunteer is assigned to one or more appointments in the appointments collection</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Volunteer Management interface<br><br>2. Locate and select a volunteer who is referenced in an appointment<br><br>3. Click the "Delete" button<br><br>4. Attempt to confirm the action</td>
@@ -153,7 +153,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;10</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;09</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that a volunteer can confirm their attendance for a scheduled appointment using the Volunteer Dashboard interface, and that the attendance record is updated accordingly</td>
                <td style="border: 1px solid #ddd; padding: 10px;">The volunteer is logged in and assigned to a scheduled appointment for the current date</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Volunteer Dashboard interface<br><br>2. View today's scheduled appointments<br><br>3. Click "Confirm Attendance" next to the appointment<br><br>4. Submit the confirmation</td>
@@ -170,7 +170,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;12</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;10</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system prevents a volunteer from booking an appointment if required profile fields are missing</td>
                <td style="border: 1px solid #ddd; padding: 10px;">The volunteer is logged in and their profile is incomplete (missing required fields such as skills or languages)</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Calendar Scheduling interface<br><br>2. Select a slot from the available slots<br><br>3. Click "Book Session"</td>
@@ -192,7 +192,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;13</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;11</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system allows a manager to manually update a volunteer's attendance status (e.g., from "absent" to "present") using the Attendance Management interface</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Manager is logged in and an attendance record already exists for the volunteer and appointment</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Attendance Management interface<br><br>2. Locate the volunteer's attendance record<br><br>3. Click "Edit"<br><br>Change the attendance status<br><br>Submit the form</td>
@@ -210,7 +210,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;14</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;12</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system allows a manager to reactivate a previously deactivated volunteer by setting isActive to true</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Manager is logged in and the volunteer's isActive field is currently false</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Volunteer Management interface<br><br>2. Filter or search for inactive volunteers<br><br>3. Select the deactivated volunteer<br><br>4. Click "Reactivate"<br><br>Submit the action</td>
@@ -232,7 +232,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;15</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;13</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system allows a manager to add brief feedback note to an appointment</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Manager is logged in and the appointment exists</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Appointment Management interface<br><br>2. Select a completed appointment<br><br>3. Add a feedback note<br><br>4. Submit the form</td>
