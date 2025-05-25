@@ -1,6 +1,6 @@
 <html>
    <body>
-      <h2>Swipe left to see the full table 👇</h2>
+      <h2>Swipe to view the full table 👇</h2>
       <hr>
       <table style="border-collapse: collapse; width: 200%; font-family: Arial, sans-serif; margin: 20px 0;">
          <thead style="background-color: #f4f4f4;">
@@ -28,7 +28,7 @@
   fullName: "John Doe"
   birthDate: "1999-01-01"
   gender: "male"
-  phoneNumber: "0501234567"
+  phoneNumber: "0521234567"
   skills: ["Thinking"]
   hobbies: ["Drawing"]
   languages: ["Hebrew"]
@@ -57,7 +57,7 @@
             </tr>
             <tr>
                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;03</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system correctly updates an existing resident's profile when a manager modifies data</td>
+               <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system correctly updates an existing resident's profile when a manager modifies resident information</td>
                <td style="border: 1px solid #ddd; padding: 10px;">The manager is logged in, and the resident exists in the residents collection</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Resident Management interface<br><br>2. Locate and select the resident to update<br><br>3. Click the "Edit" button<br><br>4. Modify one or more resident fields<br><br>5. Submit the form</td>
                <td style="border: 1px solid #ddd; padding: 10px;">
@@ -176,7 +176,7 @@
   fullName: "John Doe"
   birthDate: "1999-01-01"
   gender: "male"
-  phoneNumber: "0501234567"
+  phoneNumber: "0521234567"
   skills: []
   hobbies: []
   languages: []
@@ -188,23 +188,6 @@
             </tr>
             <tr>
                <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;11</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system allows a manager to manually update a volunteer's attendance status (e.g., from "absent" to "present")</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">The manager is logged in, and an attendance record already exists for the volunteer and appointment</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Attendance Management interface<br><br>2. Locate the volunteer's attendance record<br><br>3. Click "Edit"<br><br>4. Change the attendance status<br><br>5. Submit the form</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">
-                  <pre style="margin: 0;">attendance:
-  id: "att567"
-  volunteerId: "vol321"
-  appointmentId: "app654"
-  status: "present"
-  notes: "Manually corrected"</pre>
-               </td>
-               <td style="border: 1px solid #ddd; padding: 10px;">The system updates the specified fields in the attendance document. The new status and notes are reflected in the Attendance Management interface and included in future reports</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">As Expected</td>
-               <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
-            </tr>
-            <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;12</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system allows a manager to reactivate a previously deactivated volunteer by setting isActive to true</td>
                <td style="border: 1px solid #ddd; padding: 10px;">The manager is logged in, and the volunteer's isActive field is currently false</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Volunteer Management interface<br><br>2. Filter or search for inactive volunteers<br><br>3. Select the deactivated volunteer<br><br>4. Click "Reactivate"<br><br>5. Submit the action</td>
@@ -226,7 +209,7 @@
                <td style="border: 1px solid #ddd; padding: 10px;">Pass</td>
             </tr>
             <tr>
-               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;13</td>
+               <td style="border: 1px solid #ddd; padding: 10px; text-align: center;">TC&#8209;12</td>
                <td style="border: 1px solid #ddd; padding: 10px;">Validate that the system allows a manager to add brief feedback to an appointment</td>
                <td style="border: 1px solid #ddd; padding: 10px;">The manager is logged in, and the appointment exists</td>
                <td style="border: 1px solid #ddd; padding: 10px;">1. Open the Appointment Management interface<br><br>2. Select an appointment<br><br>3. Add a feedback note<br><br>4. Submit the form</td>
